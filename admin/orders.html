@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Orders | Drinkapp admin</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Figtree:wght@400;500;700&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div id="admin-header"></div>
+  <div id="admin-root">
+  <main class="wrap admin-main" id="main">
+    <div class="admin-title">
+      <div><p class="eyebrow">Fulfilment</p><h1 class="mt-1">Orders</h1></div>
+      <div class="toolbar">
+        <div class="field"><label for="f-status">Status</label><select id="f-status"><option value="">All</option></select></div>
+        <div class="field"><label for="f-q">Search</label><input id="f-q" type="search" placeholder="Order, phone or name" maxlength="60"></div>
+      </div>
+    </div>
+    <div class="note bad" id="err" role="alert" hidden></div>
+    <div class="workspace">
+      <div id="list" aria-live="polite"></div>
+      <aside class="detail" id="detail" aria-live="polite"><p class="small">Select an order to see its details.</p></aside>
+    </div>
+  </main>
+  </div>
+  <script type="module" src="../js/admin/orders.js"></script>
+</body>
+</html>

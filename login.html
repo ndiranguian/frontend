@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sign in | Drinkapp</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Figtree:wght@400;500;700&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap page " id="main">
+    <h1>Account</h1>
+    <p class="lead">Sign in to see your orders. You do not need an account to place one.</p>
+    <div class="auth-grid mt-3">
+      <form class="panel" id="login-form" novalidate>
+        <h3>Sign in</h3>
+        <div class="field"><label for="l-phone">Phone number</label><input id="l-phone" type="tel" inputmode="tel" autocomplete="username" placeholder="0712 345 678" maxlength="20"></div>
+        <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password" maxlength="100"></div>
+        <p class="msg" id="l-msg" role="alert"></p>
+        <button class="btn red block" type="submit" id="l-submit">Sign in</button>
+      </form>
+      <form class="panel" id="reg-form" novalidate>
+        <h3>Create an account</h3>
+        <div class="field"><label for="r-name">Your name</label><input id="r-name" type="text" autocomplete="name" maxlength="120"></div>
+        <div class="field"><label for="r-phone">Phone number</label><input id="r-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" maxlength="20"></div>
+        <div class="field"><label for="r-email">Email (optional)</label><input id="r-email" type="email" autocomplete="email" maxlength="200"></div>
+        <div class="field"><label for="r-pass">Password</label><input id="r-pass" type="password" autocomplete="new-password" maxlength="100"><span class="hint">At least 8 characters, with at least one number.</span></div>
+        <p class="msg" id="r-msg" role="alert"></p>
+        <button class="btn dark block" type="submit" id="r-submit">Create account</button>
+      </form>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <div id="site-basket"></div>
+  <script type="module" src="js/pages/login.js"></script>
+</body>
+</html>

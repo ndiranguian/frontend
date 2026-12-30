@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shop | Drinkapp</title>
+  <meta name="description" content="Browse whisky, gin, vodka, wine, water and mixers, cigarettes and vapes.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Figtree:wght@400;500;700&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="wrap page" id="main">
+    <div class="section-head">
+      <div><p class="eyebrow">The shelf</p><h1 class="mt-1">Shop</h1></div>
+      <div class="shop-tools">
+        <input class="search" id="q" type="search" placeholder="Search drinks" aria-label="Search drinks" maxlength="60">
+        <select id="sort" aria-label="Sort drinks">
+          <option value="pop">Featured</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="deal">Biggest discount</option>
+        </select>
+      </div>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Categories"></div>
+    <p class="meta" id="meta" aria-live="polite"></p>
+    <div id="cat-note"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="site-basket"></div>
+  <script type="module" src="js/pages/shop.js"></script>
+</body>
+</html>

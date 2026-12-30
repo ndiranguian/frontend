@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Checkout | Drinkapp</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Figtree:wght@400;500;700&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="wrap page" id="main">
+    <h1>Checkout</h1>
+
+    <div class="empty mt-3" id="empty" hidden>Your basket is empty. <a href="shop.html">Browse drinks</a>.</div>
+    <div class="note bad mt-3" id="load-error" hidden></div>
+
+    <div class="checkout mt-3" id="checkout">
+      <form class="panel" id="order-form" novalidate>
+        <h3>Delivery details</h3>
+        <div class="form-grid two">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" type="text" autocomplete="name" maxlength="120"></div>
+          <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" type="tel" inputmode="tel" placeholder="0712 345 678" autocomplete="tel" maxlength="20"><span class="hint">Used for M-Pesa and for the rider.</span></div>
+        </div>
+        <div class="field"><label for="f-area">Estate or area</label><input id="f-area" type="text" placeholder="e.g. Buruburu Phase 3" maxlength="100" autocomplete="off"><span class="hint" id="area-hint"></span></div>
+        <div class="field"><label for="f-address">Street, building and house number</label><input id="f-address" type="text" autocomplete="street-address" maxlength="250"></div>
+        <div class="field"><label for="f-notes">Delivery notes (optional)</label><textarea id="f-notes" maxlength="500"></textarea></div>
+        <fieldset>
+          <legend>Payment</legend>
+          <label class="radio"><input type="radio" name="pay" value="mpesa" checked> M-Pesa</label>
+          <label class="radio"><input type="radio" name="pay" value="card"> Card</label>
+          <label class="radio"><input type="radio" name="pay" value="cash"> Cash on delivery</label>
+          <p class="small" id="pay-hint"></p>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="f-age"><span>I am 18 or over and will show ID if asked.</span></label>
+        <p class="msg" id="form-msg" role="alert"></p>
+        <button class="btn red block" type="submit" id="submit">Place order</button>
+      </form>
+
+      <aside class="panel" aria-labelledby="sum-title">
+        <h3 id="sum-title">Your order</h3>
+        <div class="stack" id="summary-items"></div>
+        <div class="totals mono" id="summary-totals"></div>
+        <div class="stack-sm" id="summary-notes"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="site-basket"></div>
+  <script type="module" src="js/pages/checkout.js"></script>
+</body>
+</html>

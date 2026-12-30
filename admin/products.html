@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Products | Drinkapp admin</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Figtree:wght@400;500;700&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div id="admin-header"></div>
+  <div id="admin-root">
+  <main class="wrap admin-main" id="main">
+    <div class="admin-title">
+      <div><p class="eyebrow">Catalogue</p><h1 class="mt-1">Products</h1></div>
+      <div class="toolbar">
+        <div class="field"><label for="p-q">Search</label><input id="p-q" type="search" placeholder="Product name" maxlength="60"></div>
+        <button class="btn ghost" type="button" id="add-cat" hidden>Add category</button>
+        <button class="btn red" type="button" id="add-product">Add product</button>
+      </div>
+    </div>
+    <div class="note bad" id="err" role="alert" hidden></div>
+    <div id="list" aria-live="polite"></div>
+
+    <dialog id="product-dialog" aria-labelledby="pd-title">
+      <form id="product-form" novalidate>
+        <div class="dialog-head"><h3 id="pd-title">Add product</h3><button class="linklike" type="button" data-close>Close</button></div>
+        <div class="dialog-body">
+          <div class="field"><label for="pf-name">Name</label><input id="pf-name" type="text" maxlength="120"></div>
+          <div class="form-grid two">
+            <div class="field"><label for="pf-cat">Category</label><select id="pf-cat"></select></div>
+            <div class="field"><label for="pf-size">Size</label><input id="pf-size" type="text" placeholder="750ml" maxlength="30"></div>
+            <div class="field"><label for="pf-origin">Origin</label><input id="pf-origin" type="text" maxlength="60"></div>
+            <div class="field"><label for="pf-abv">Alcohol %</label><input id="pf-abv" type="number" min="0" max="100" step="0.1" inputmode="decimal"></div>
+            <div class="field"><label for="pf-price">Price (KSh)</label><input id="pf-price" type="number" min="1" step="1" inputmode="numeric"></div>
+            <div class="field"><label for="pf-was">Old price (KSh, optional)</label><input id="pf-was" type="number" min="1" step="1" inputmode="numeric"><span class="hint">Shows as a discount when higher than the price.</span></div>
+            <div class="field"><label for="pf-stock">Stock</label><input id="pf-stock" type="number" min="0" step="1" inputmode="numeric"></div>
+            <div class="field"><label for="pf-shape">Drawing if there is no photo</label><select id="pf-shape"><option value="">Automatic</option><option value="spirit">Spirit bottle</option><option value="wine">Wine bottle</option><option value="water">Water bottle</option><option value="can">Can</option><option value="pack">Cigarette pack</option><option value="vape">Vape</option></select></div>
+          </div>
+          <div class="field photo-field">
+            <span class="field-label" id="pf-photo-label">Photo</span>
+            <div class="photo-row">
+              <div class="photo-preview" id="pf-preview" aria-live="polite">No photo</div>
+              <div class="photo-actions">
+                <button class="btn ghost small-btn" type="button" id="pf-take">Take photo</button>
+                <button class="btn ghost small-btn" type="button" id="pf-pick">Choose from gallery</button>
+                <button class="btn ghost small-btn" type="button" id="pf-clear" hidden>Remove photo</button>
+              </div>
+            </div>
+            <input id="pf-file-camera" class="sr-only" type="file" accept="image/*" capture="environment" tabindex="-1" aria-labelledby="pf-photo-label">
+            <input id="pf-file-gallery" class="sr-only" type="file" accept="image/*" tabindex="-1" aria-labelledby="pf-photo-label">
+            <span class="hint" id="pf-photo-hint">The picture is shrunk on your phone before it is saved.</span>
+            <details class="more"><summary>Use an image web address instead</summary>
+              <div class="field"><label for="pf-image">Image web address</label><input id="pf-image" type="url" placeholder="https://..." maxlength="500"></div>
+            </details>
+          </div>
+          <label class="check"><input type="checkbox" id="pf-active" checked><span>Show this product in the shop</span></label>
+          <p class="msg" id="pf-msg" role="alert"></p>
+        </div>
+        <div class="dialog-foot"><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn red" type="submit" id="pf-save">Save</button></div>
+      </form>
+    </dialog>
+  </main>
+  </div>
+  <script type="module" src="../js/admin/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Drinkapp | Drinks delivery in Nairobi</title>
+  <meta name="description" content="Order whisky, gin, vodka, wine, mixers, cigarettes and vapes online. Pay by M-Pesa, card or cash on delivery.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Figtree:wght@400;500;700&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="wrap" id="main">
+    <section class="hero" id="check">
+      <div>
+        <p class="eyebrow" id="hero-place">Nairobi</p>
+        <h1 class="mt-1">Drinks to your door.</h1>
+        <p class="lead">Order online and pay by M-Pesa, card or cash on delivery.</p>
+        <ul class="cats-line" id="cats-line"></ul>
+      </div>
+      <div class="checker">
+        <label for="area">Where should we deliver?</label>
+        <input id="area" type="text" placeholder="Estate or area, e.g. Buruburu Phase 3" autocomplete="off" maxlength="100">
+        <div class="result" id="area-result" aria-live="polite"></div>
+        <a class="btn red block" href="shop.html">Start shopping</a>
+      </div>
+    </section>
+
+    <section class="section" id="categories-section" hidden>
+      <div class="section-head"><div><p class="eyebrow">Browse</p><h2 class="mt-1">Shop by category</h2></div></div>
+      <div class="cat-tiles" id="cat-tiles"></div>
+    </section>
+
+    <section class="section" id="deals-section" hidden>
+      <div class="section-head"><div><p class="eyebrow">Offers</p><h2 class="mt-1">Deals right now</h2></div><a href="shop.html?category=deals">See all deals</a></div>
+      <div class="grid" id="deals"></div>
+    </section>
+
+    <section class="section" id="latest-section" hidden>
+      <div class="section-head"><div><p class="eyebrow">New</p><h2 class="mt-1">Just added</h2></div><a href="shop.html">Browse everything</a></div>
+      <div class="grid" id="latest"></div>
+    </section>
+
+    <section class="section" id="empty-section" hidden>
+      <div class="empty" id="empty-note">Our shelves are being stocked. Check back soon.</div>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">How it works</p>
+      <h2 class="mt-1">From shelf to door</h2>
+      <ol class="steps">
+        <li><h3>Choose and order</h3><p class="small">Add items, enter your address and pick M-Pesa, card or cash on delivery.</p></li>
+        <li><h3>We pack it</h3><p class="small">Our store picks your order and a rider heads out. Outside the free area we confirm the delivery fee with you first.</p></li>
+        <li><h3>Show your ID</h3><p class="small">The rider checks your ID before handing over alcohol, cigarettes or vapes.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="site-basket"></div>
+  <script type="module" src="js/pages/home.js"></script>
+</body>
+</html>
